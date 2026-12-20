@@ -201,8 +201,8 @@ section:not(#sign) h2::after {
 
 #clubs .articles {
     display: flex;
+    flex-direction: column;
     gap: 30px;
-    align-items: stretch;
 }
 
 .club-card {
@@ -210,11 +210,25 @@ section:not(#sign) h2::after {
     padding: 25px;
     border-radius: 16px;
     border: 1px solid var(--border);
-    flex: 1;
     min-width: 0;
+    min-height: 42vh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+    transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s ease;
+}
+
+.club-side {
+    width: 240px;
+    flex-shrink: 0;
+}
+
+.club-body {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s ease;
+    align-items: flex-start;
 }
 
 #clubs .club-card.is-visible:hover {
@@ -224,11 +238,11 @@ section:not(#sign) h2::after {
 }
 
 .club-photo {
-    width: calc(100% + 50px);
-    margin: -25px -25px 20px;
-    height: 170px;
+    width: 100%;
+    height: 150px;
+    margin-bottom: 16px;
     object-fit: cover;
-    border-radius: 16px 16px 0 0;
+    border-radius: 12px;
 }
 
 .club-logo {
@@ -248,8 +262,6 @@ section:not(#sign) h2::after {
 }
 
 .club-cta {
-    margin-top: auto;
-    align-self: flex-start;
     padding: 9px 20px;
     border-radius: 10px;
     border: 1px solid var(--navy);
@@ -587,7 +599,14 @@ footer h3 {
     }
 
     .club-card {
-        flex: none;
+        width: 100%;
+        min-height: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .club-side {
         width: 100%;
     }
 

@@ -4,7 +4,6 @@ import { clubs } from "../data/clubs.js";
 import { SCRIPT_URL } from "../config.js";
 
 const LEVELS = ["PREPA1", "PREPA2", "ING1", "ING2", "ING3"];
-const MAX_CLUBS = 2;
 
 export default function Inscription() {
   const location = useLocation();
@@ -15,7 +14,9 @@ export default function Inscription() {
     phone: "",
     level: "",
   });
-  const [selected, setSelected] = useState([]);
+  const [club1, setClub1] = useState("");
+  const [club2, setClub2] = useState("");
+  const [showSecond, setShowSecond] = useState(false);
   const [sending, setSending] = useState(false);
   const [message, setMessage] = useState(null); // { type: "ok" | "error", text }
 
@@ -23,34 +24,25 @@ export default function Inscription() {
   useEffect(() => {
     window.scrollTo(0, 0);
     const preselect = location.state?.club;
-    if (preselect) setSelected([preselect]);
+    if (preselect) setClub1(preselect);
   }, [location.state]);
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
-  const toggleClub = (name) => {
-    setMessage(null);
-    if (selected.includes(name)) {
-      setSelected(selected.filter((c) => c !== name));
-    } else if (selected.length >= MAX_CLUBS) {
-      setMessage({
-        type: "error",
-        text: "Tu ne peux sélectionner que deux clubs maximum !",
-      });
-    } else {
-      setSelected([...selected, name]);
-    }
+  const handleClub1 = (e) => {
+    const value = e.target.value;
+    setClub1(value);
+    if (value === club2) setClub2(""); // pas deux fois le même club
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (selected.length === 0 || selected.length > MAX_CLUBS) {
-      setMessage({
-        type: "error",
-        text: "Choisis au moins un club et deux maximum.",
-      });
+    const selected = [club1, showSecond ? club2 : ""].filter(Boolean);
+
+    if (selected.length === 0) {
+      setMessage({ type: "error", text: "Choisis au moins un club." });
       return;
     }
 
@@ -65,7 +57,9 @@ export default function Inscription() {
       await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body });
       setMessage({ type: "ok", text: "Ta demande a été transmise !" });
       setForm({ fullname: "", email: "", phone: "", level: "" });
-      setSelected([]);
+      setClub1("");
+      setClub2("");
+      setShowSecond(false);
     } catch (error) {
       console.error(error);
       setMessage({
@@ -95,7 +89,7 @@ export default function Inscription() {
               type="text"
               id="fullname"
               name="fullname"
-              placeholder="Nom et prénoms"
+              placeholder="Ex : Awa Koné"
               autoComplete="name"
               value={form.fullname}
               onChange={handleChange}
@@ -109,7 +103,7 @@ export default function Inscription() {
               type="email"
               id="email"
               name="email"
-              placeholder="Ex : test@example.com"
+              placeholder="Ex : awa@gmail.com"
               autoComplete="email"
               value={form.email}
               onChange={handleChange}
@@ -149,22 +143,62 @@ export default function Inscription() {
             </select>
           </div>
 
-          <fieldset className="form-group club-selection">
-            <legend>Choisis tes clubs (2 maximum)</legend>
+          <div className="form-group">
+            <label htmlFor="club1">Club choisi</label>
+            <select
+              id="club1"
+              value={club1}
+              onChange={handleClub1}
+              required
+            >
+              <option value="">Choisir un club</option>
+              {clubs.map((c) => (
+                <option key={c.id} value={c.name}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </div>
 
-            {clubs.map((club) => (
-              <label className="club-option" key={club.id}>
-                <input
-                  type="checkbox"
-                  name="clubs"
-                  value={club.name}
-                  checked={selected.includes(club.name)}
-                  onChange={() => toggleClub(club.name)}
-                />
-                <span>{club.name}</span>
-              </label>
-            ))}
-          </fieldset>
+          {club1 && !showSecond && (
+            <button
+              type="button"
+              className="add-club-btn"
+              onClick={() => setShowSecond(true)}
+            >
+              + Ajouter un deuxième club
+            </button>
+          )}
+
+          {club1 && showSecond && (
+            <div className="form-group">
+              <label htmlFor="club2">Deuxième club (facultatif)</label>
+              <select
+                id="club2"
+                value={club2}
+                onChange={(e) => setClub2(e.target.value)}
+              >
+                <option value="">Aucun</option>
+                {clubs
+                  .filter((c) => c.name !== club1)
+                  .map((c) => (
+                    <option key={c.id} value={c.name}>
+                      {c.name}
+                    </option>
+                  ))}
+              </select>
+              <button
+                type="button"
+                className="add-club-btn"
+                onClick={() => {
+                  setShowSecond(false);
+                  setClub2("");
+                }}
+              >
+                Retirer le deuxième club
+              </button>
+            </div>
+          )}
 
           {message && (
             <p className={`form-message ${message.type}`} role="status">

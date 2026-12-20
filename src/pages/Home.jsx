@@ -8,8 +8,6 @@ import Footer from "../components/Footer.jsx";
 
 export default function Home() {
   const location = useLocation();
-
-  // Arrivée depuis une autre page avec une section à atteindre
   useEffect(() => {
     const id = location.state?.scrollTo;
     if (id) {

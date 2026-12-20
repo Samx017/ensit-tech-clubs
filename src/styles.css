@@ -31,7 +31,7 @@ html {
 }
 
 body {
-    background-color: var(--cream);
+    background-color: var(--white);
     color: var(--navy);
     font-family: 'Inter', sans-serif;
     line-height: 1.5;
@@ -55,9 +55,8 @@ h1, h2, h3 {
 h1 {
     color: var(--gold-dark);
     margin-bottom: 5px;
+    font-size: 3.5rem;
 }
-
-/* ---------- Apparition au scroll ---------- */
 
 .reveal {
     opacity: 0;
@@ -70,8 +69,6 @@ h1 {
     transform: translateY(0);
 }
 
-/* ---------- Header fixe avec effet de flou ---------- */
-
 header {
     position: sticky;
     top: 0;
@@ -80,7 +77,7 @@ header {
     align-items: center;
     justify-content: space-between;
     padding: 0 10%;
-    background-color: rgba(251, 248, 241, 0.7);
+    background-color: rgba(255, 255, 255, 0.7);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
@@ -89,6 +86,7 @@ header {
 .ecole-log {
     width: 100px;
     display: block;
+    flex-shrink: 0;
 }
 
 nav {
@@ -131,6 +129,7 @@ section:not(#sign) h2::after {
     background-color: #0F1F3D;
     margin-top: 8px;
 }
+
 /* ---------- Hero ---------- */
 
 #hero {
@@ -207,7 +206,7 @@ section:not(#sign) h2::after {
 }
 
 .club-card {
-    background-color: var(--white);
+    background-color: var(--cream);
     padding: 25px;
     border-radius: 16px;
     border: 1px solid var(--border);
@@ -248,7 +247,6 @@ section:not(#sign) h2::after {
     margin-bottom: 20px;
 }
 
-/* Bouton discret (contour) pour ne pas surcharger la page */
 .club-cta {
     margin-top: auto;
     align-self: flex-start;
@@ -358,7 +356,7 @@ footer h3 {
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: var(--cream);
+    background-color: var(--white);
 }
 
 .registration-intro {
@@ -383,7 +381,7 @@ footer h3 {
     width: 100%;
     max-width: 650px;
     padding: 40px;
-    background-color: var(--white);
+    background-color: var(--cream);
     border: 1px solid var(--border);
     border-radius: 18px;
     box-shadow: 0 8px 25px rgba(15, 31, 61, 0.07);
@@ -409,7 +407,7 @@ footer h3 {
     padding: 13px 15px;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background-color: var(--cream);
+    background-color: var(--white);
     color: var(--navy);
     font-family: 'Inter', sans-serif;
     font-size: 0.95rem;
@@ -444,7 +442,7 @@ footer h3 {
 }
 
 .club-option:hover {
-    background-color: var(--cream);
+    background-color: var(--white);
     border-color: var(--gold);
 }
 
@@ -510,35 +508,62 @@ footer h3 {
     margin-top: 0;
 }
 
+.add-club-btn {
+    align-self: flex-start;
+    margin-bottom: 25px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--gold-dark);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.form-group .add-club-btn {
+    margin-bottom: 0;
+}
+
+.add-club-btn:hover {
+    text-decoration: underline;
+}
+
 /* ---------- Responsive (mobile) ---------- */
 
 @media (max-width: 768px) {
 
     html {
-        scroll-padding-top: 130px;
+        scroll-padding-top: 100px;
     }
 
     header {
-        flex-direction: column;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
         padding: 8px 5%;
+        gap: 10px;
     }
 
     .ecole-log {
         width: 55px;
+        flex-shrink: 0;
     }
 
     nav {
         min-height: auto;
+        flex: 1;
+        justify-content: flex-end;
     }
 
     nav ul {
-        gap: 15px;
+        gap: 12px;
         flex-wrap: wrap;
-        justify-content: center;
+        justify-content: flex-end;
     }
 
     nav a {
-        font-size: 0.85rem;
+        font-size: 0.8rem;
     }
 
     #hero {
@@ -549,13 +574,13 @@ footer h3 {
     .hero-text ul {
         justify-content: center;
         flex-wrap: wrap;
+        white-space: normal;
     }
 
     .hero-illus {
         max-width: 100%;
     }
 
-    /* Clubs l'un sous l'autre */
     #clubs .articles {
         flex-direction: column;
         gap: 20px;
@@ -588,7 +613,28 @@ footer h3 {
     }
 }
 
+@media (max-width: 400px) {
+
+    header {
+        padding: 8px 3%;
+        gap: 6px;
+    }
+
+    .ecole-log {
+        width: 45px;
+    }
+
+    nav ul {
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 0.72rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {

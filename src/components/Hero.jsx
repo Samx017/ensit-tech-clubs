@@ -8,15 +8,6 @@ export default function Hero() {
     <section id="hero">
       <div className="hero-text">
         <h1>ENSIT Tech Clubs</h1>
-        <ul>
-          <li>Découvrez</li>
-          <li>Apprenez</li>
-          <li>Innovez</li>
-        </ul>
-        <p>
-          l'Ecole Nouvelle d'Ingénieur et de Technologie ouvre officiellement
-          ses portes à tous ses étudiants.
-        </p>
         <p>
           Rejoignez les passionnés et contribuez tous ensemble à des solutions
           innovantes
@@ -25,11 +16,6 @@ export default function Hero() {
           Voir les clubs
         </a>
       </div>
-      <img
-        src={asset("img/hero-illustration-2.svg")}
-        alt="Illustration"
-        className="hero-illus"
-      />
     </section>
   );
 }

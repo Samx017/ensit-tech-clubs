@@ -89,7 +89,7 @@ export default function Inscription() {
               type="text"
               id="fullname"
               name="fullname"
-              placeholder="Ex : Awa Koné"
+              placeholder="Ex : Nom et prénoms"
               autoComplete="name"
               value={form.fullname}
               onChange={handleChange}
@@ -103,7 +103,7 @@ export default function Inscription() {
               type="email"
               id="email"
               name="email"
-              placeholder="Ex : awa@gmail.com"
+              placeholder="Ex : test@example.com"
               autoComplete="email"
               value={form.email}
               onChange={handleChange}

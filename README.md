@@ -1,4 +1,4 @@
-# ENSIT Tech Clubs (React + Vite)
+# ENSIT Tech Clubs (React)
 
 ## 1. Avant de lancer le projet
 

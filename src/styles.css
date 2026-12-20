@@ -89,6 +89,10 @@ header {
     flex-shrink: 0;
 }
 
+.menu-btn {
+    display: none;
+}
+
 nav {
     min-height: 80px;
     display: flex;
@@ -422,7 +426,8 @@ footer h3 {
     background-color: var(--white);
     color: var(--navy);
     font-family: 'Inter', sans-serif;
-    font-size: 0.95rem;
+    font-size: 1rem;
+    min-height: 48px;
     outline: none;
     transition: border-color 0.3s, box-shadow 0.3s;
 }
@@ -546,55 +551,139 @@ footer h3 {
 @media (max-width: 768px) {
 
     html {
-        scroll-padding-top: 100px;
+        scroll-padding-top: 80px;
     }
 
+    h1 {
+        font-size: clamp(2.3rem, 10vw, 3rem);
+        line-height: 1.1;
+    }
+
+    section {
+        padding: 44px 6%;
+    }
+
+    section h2 {
+        font-size: 1.8rem;
+    }
+
+    /* Header compact : logo + bouton menu */
     header {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
         padding: 8px 5%;
-        gap: 10px;
     }
 
     .ecole-log {
-        width: 55px;
-        flex-shrink: 0;
+        width: 48px;
     }
 
+    .menu-btn {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 46px;
+        height: 46px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background-color: var(--white);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .menu-btn span {
+        display: block;
+        width: 20px;
+        height: 2px;
+        border-radius: 2px;
+        background-color: var(--navy);
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .menu-btn.is-open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-btn.is-open span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-btn.is-open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Menu déroulant sous le header */
     nav {
-        min-height: auto;
-        flex: 1;
-        justify-content: flex-end;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: block;
+        min-height: 0;
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        background-color: var(--white);
+        border-bottom: 1px solid var(--border);
+        transition: max-height 0.35s ease, visibility 0s linear 0.35s;
+    }
+
+    nav.open {
+        max-height: 340px;
+        visibility: visible;
+        transition: max-height 0.35s ease;
     }
 
     nav ul {
-        gap: 12px;
-        flex-wrap: wrap;
-        justify-content: flex-end;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 6px 5% 12px;
+    }
+
+    nav li + li {
+        border-top: 1px solid var(--border);
     }
 
     nav a {
-        font-size: 0.8rem;
+        display: block;
+        padding: 15px 4px;
+        font-size: 1.05rem;
     }
 
+    /* Hero */
     #hero {
         flex-direction: column;
+        gap: 30px;
         text-align: center;
     }
 
     .hero-text ul {
         justify-content: center;
         flex-wrap: wrap;
+        gap: 10px 22px;
         white-space: normal;
     }
 
+    .hero-text li:has(> a) {
+        flex: 1 1 100%;
+    }
+
+    .hero-text a {
+        display: block;
+        width: 100%;
+        margin-top: 24px;
+        padding: 15px 20px;
+        text-align: center;
+    }
+
     .hero-illus {
+        width: min(260px, 70%);
         max-width: 100%;
     }
 
+    /* Clubs : un par un, bien lisibles */
     #clubs .articles {
-        flex-direction: column;
         gap: 20px;
     }
 
@@ -602,25 +691,79 @@ footer h3 {
         width: 100%;
         min-height: 0;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         gap: 16px;
+        padding: 22px 20px;
     }
 
     .club-side {
         width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
     }
 
+    .club-photo {
+        order: -1;
+        flex: 0 0 100%;
+        height: 180px;
+        margin-bottom: 0;
+    }
+
+    .club-logo {
+        margin-bottom: 0;
+    }
+
+    .club-card h3 {
+        margin-bottom: 0;
+        font-size: 1.7rem;
+        line-height: 1.1;
+    }
+
+    .club-body {
+        align-items: stretch;
+    }
+
+    .club-cta {
+        display: block;
+        padding: 14px 20px;
+        text-align: center;
+    }
+
+    /* Inscription (accueil) */
     #sign div {
-        padding: 30px 20px;
+        padding: 28px 20px;
+    }
+
+    #sign a {
+        display: block;
+        padding: 15px 20px;
+    }
+
+    /* Footer */
+    footer {
+        padding: 0 6%;
     }
 
     .footer-cols {
         flex-direction: column;
-        gap: 30px;
+        gap: 24px;
     }
 
+    .footer-cols a {
+        display: inline-block;
+        padding: 6px 0;
+    }
+
+    /* Page inscription */
     #registration {
-        padding: 40px 5%;
+        min-height: calc(100dvh - 64px);
+        padding: 28px 5% 40px;
+    }
+
+    .registration-intro {
+        margin-bottom: 24px;
     }
 
     .registration-intro h1 {
@@ -628,27 +771,32 @@ footer h3 {
     }
 
     #registration-form {
-        padding: 25px 20px;
+        padding: 22px 18px;
+    }
+
+    .submit-btn {
+        min-height: 52px;
+    }
+
+    .add-club-btn {
+        min-height: 44px;
+        padding: 10px 0;
     }
 }
 
-@media (max-width: 400px) {
+/* Écrans tactiles : pas d'effets de survol qui restent collés après un appui */
+@media (hover: none) {
 
-    header {
-        padding: 8px 3%;
-        gap: 6px;
+    .hero-text a:hover,
+    #sign a:hover,
+    .submit-btn:hover:not(:disabled) {
+        transform: none;
+        box-shadow: none;
     }
 
-    .ecole-log {
-        width: 45px;
-    }
-
-    nav ul {
-        gap: 8px;
-    }
-
-    nav a {
-        font-size: 0.72rem;
+    #clubs .club-card.is-visible:hover {
+        transform: none;
+        box-shadow: none;
     }
 }
 
